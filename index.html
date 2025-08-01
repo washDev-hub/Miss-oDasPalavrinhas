@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Missão das Palavrinhas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<audio id="trilha-sonora" src="assets/MusicaFundo" loop preload="auto" playsinline></audio>
+<button id="btn-trilha" class="toggle-trilha">🎵 Música: Desativada</button>
+<button id="btn-narracao" class="toggle-narracao">🔊 Narração: Ativada</button>
+
+  <!-- Tela 1: Introdução -->
+<div class="tela ativa fundo-intro" id="tela0">
+    <h1>Era uma vez em Letrópolis...</h1>
+    <p>Todas as palavrinhas viviam felizes, até que… esqueceram seus sons!</p>
+    <button onclick="proximaTela()">Continuar</button>
+  </div>
+  
+
+  <!-- Tela 2: Apresentação do personagem -->
+  <div class="tela fundo-personagem" id="tela1">
+    <h1></h1>
+    <p></p>
+    <button onclick="proximaTela()">Vamos!</button>
+  </div>
+
+  <!--  FASE 1 – PALAVRAS COM VOGAIS INICIAIS -->
+   <!-- Pergunta 1 -->
+  <div class="tela fundo-fase1">
+  <h1></h1>
+  <p>Qual cor começa com a vogal A?</p>
+  <div class="container-opcoes">
+  <div class="opcao" onclick="verificarInicial('Amarelo', this)">
+    <img src="assets/CorAmarela" alt="Amarelo">
+    <span></span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Vermelho', this)">
+    <img src="assets/CorVermelho" alt="Vermelho">
+    <span></span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Rosa', this)">
+    <img src="assets/CorRosa" alt="Rosa">
+    <span></span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Verde', this)">
+    <img src="assets/CorVerde" alt="Verde">
+    <span></span>
+  </div>
+  </div>
+  <div id="feedback1" class="feedback"></div>
+  <button onclick="proximaTela()">Próxima</button>
+</div>
+
+
+  <!-- Pergunta 2 -->
+   <div class="tela fundo-fase1">
+  <p>Qual animal começa com a vogal E?</p>
+  <div class="container-opcoes">
+  <div class="opcao" onclick="verificarInicial('Elefante', this)">
+    <img src="assets/elefante" alt="Elefante">
+    <span>Elefante</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Gato', this)">
+    <img src="assets/gato" alt="Gato">
+    <span>Gato</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Cobra', this)">
+    <img src="assets/cobra" alt="Cobra">
+    <span>Cobra</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Hipopotamo', this)">
+    <img src="assets/Hipopotamo.webp" alt="Hipopótamo">
+    <span>Hipopótamo</span>
+  </div>
+  </div>
+  <div id="feedback2" class="feedback"></div>
+  <button onclick="proximaTela()">Próxima</button>
+    </div>
+ 
+
+    <!-- Pergunta 3 -->
+    <div class="tela fundo-fase1">
+  <p>Qual local começa com a vogal I?</p>
+    <div class="container-opcoes">
+  <div class="opcao" onclick="verificarInicial('Casa', this)">
+    <img src="assets/casa" alt="Casa">
+    <span>Casa</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Escola', this)">
+    <img src="assets/escola" alt="Escola">
+    <span>Escola</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Igreja', this)">
+    <img src="assets/igreja" alt="Igreja">
+    <span>Igreja</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Praia', this)">
+    <img src="assets/praia" alt="Praia">
+    <span>Praia</span>
+  </div>
+  </div>
+  <div id="feedback3" class="feedback"></div>
+  <button onclick="proximaTela()">Próxima</button>
+</div>
+
+
+<!-- Pergunta 4 -->
+ <div class="tela fundo-fase1">
+  <p>Qual objeto começa com a vogal O?</p>
+    <div class="container-opcoes">
+  <div class="opcao" onclick="verificarInicial('Violao', this)">
+    <img src="assets/violao" alt="Violão">
+    <span>Violão</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Livro', this)">
+    <img src="assets/livro" alt="Livro">
+    <span>Livro</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Copo', this)">
+    <img src="assets/copo" alt="Copo">
+    <span>Copo</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Óculos', this)">
+    <img src="assets/oculos" alt="Óculos">
+    <span>Óculos</span>
+  </div>
+  </div>
+  <div id="feedback4" class="feedback"></div>
+  <button onclick="proximaTela()">Próxima</button>
+</div>
+
+ <!-- Pergunta 5 -->
+<div class="tela fundo-fase1">
+  <p>Qual fruta começa com a vogal U?</p>
+    <div class="container-opcoes">
+  <div class="opcao" onclick="verificarInicial('Abacaxi', this)">
+    <img src="assets/abacaxi" alt="Abacaxi">
+    <span>Abacaxi</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Uva', this)">
+    <img src="assets/uva" alt="Uva">
+    <span>Uva</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Morango', this)">
+    <img src="assets/morango" alt="Morango">
+    <span>Morango</span>
+  </div>
+  <div class="opcao" onclick="verificarInicial('Banana', this)">
+    <img src="assets/banana" alt="Banana">
+    <span>Banana</span>
+  </div>
+  </div>
+  <div id="feedback5" class="feedback"></div>
+  <button onclick="proximaTela()">Ir para Fase 2</button>
+</div>
+
+
+<!-- Fase 2: Rimas -->
+ <!-- Pergunta 1 -->
+<div class="tela fundo-fase2">
+  <h1></h1>
+  <p>Qual dessas imagens NÃO rima com “Gato”?</p>
+  <div class="container-opcoes">
+  <div class="opcao" onclick="verificarRimaErrada('Pato', this)">
+    <img src="assets/pato" alt="Pato">
+    <span>Pato</span>
+  </div>
+  <div class="opcao" onclick="verificarRimaErrada('Rato', this)">
+    <img src="assets/rato" alt="Rato">
+    <span>Rato</span>
+  </div>
+  <div class="opcao" onclick="verificarRimaErrada('Mato', this)">
+    <img src="assets/mato" alt="Mato">
+    <span>Mato</span>
+  </div>
+  <div class="opcao" onclick="verificarRimaErrada('Casa', this)">
+    <img src="assets/casa" alt="Casa">
+    <span>Casa</span>
+  </div>
+  </div>
+  <div id="feedback6" class="feedback"></div>
+  <button onclick="proximaTela()">Próxima</button>
+</div>
+
+
+    <!-- Pergunta 2 -->
+    <div class="tela fundo-fase2">
+  <p>Qual dessas imagens rima com “balão”?</p>
+    <div class="container-opcoes">
+  <div class="opcao" onclick="verificarRima('Maçã', this)">
+    <img src="assets/maça" alt="Maçã">
+    <span>Maçã</span>
+  </div>
+  <div class="opcao" onclick="verificarRima('Lua', this)">
+    <img src="assets/lua" alt="Lua">
+    <span>Lua</span>
+  </div>
+  <div class="opcao" onclick="verificarRima('Prato', this)">
+    <img src="assets/prato" alt="Prato">
+    <span>Prato</span>
+  </div>
+  <div class="opcao" onclick="verificarRima('Pão', this)">
+    <img src="assets/pao" alt="Pão">
+    <span>Pão</span>
+  </div>
+  </div>
+  <div id="feedback7" class="feedback"></div>
+  <button onclick="proximaTela()">Próxima</button>
+</div>
+
+
+    <!-- Pergunta 3 -->
+   <div class="tela fundo-fase2">
+  <p>Complete a rima: “O balão caiu no __”</p>
+    <div class="container-opcoes">
+  <div class="opcao" onclick="verificarRima('Chão', this)">
+    <img src="assets/chao" alt="Chão">
+    <span>Chão</span>
+  </div>
+  <div class="opcao" onclick="verificarRima('Rua', this)">
+    <img src="assets/rua" alt="Rua">
+    <span>Rua</span>
+  </div>
+  <div class="opcao" onclick="verificarRima('Casa', this)">
+    <img src="assets/casa" alt="Casa">
+    <span>Casa</span>
+  </div>
+  </div>
+  <div id="feedback8" class="feedback"></div>
+  <button onclick="proximaTela()">Próxima</button>
+</div>
+
+
+<!-- Pergunta 4 -->
+ <div class="tela fundo-fase2">
+  <p>Complete a rima: “O gato dormiu no __”</p>
+    <div class="container-opcoes">
+  <div class="opcao" onclick="verificarRima('Cama', this)">
+    <img src="assets/cama" alt="Cama">
+    <span>Cama</span>
+  </div>
+  <div class="opcao" onclick="verificarRima('Rede', this)">
+    <img src="assets/rede" alt="Rede">
+    <span>Rede</span>
+  </div>
+  <div class="opcao" onclick="verificarRima('Mato', this)">
+    <img src="assets/mato" alt="Mato">
+    <span>Mato</span>
+  </div>
+  </div>
+  <div id="feedback9" class="feedback"></div>
+  <button onclick="proximaTela()">Próxima</button>
+</div>
+
+
+<!-- Pergunta 5 -->
+ <div class="tela fundo-fase2">
+  <p>Complete a rima: “O leão mordeu minha __”</p>
+    <div class="container-opcoes">
+  <div class="opcao" onclick="verificarRima('Colher', this)">
+    <img src="assets/colher" alt="Colher">
+    <span>Colher</span>
+  </div>
+  <div class="opcao" onclick="verificarRima('Mão', this)">
+    <img src="assets/mao" alt="Mão">
+    <span>Mão</span>
+  </div>
+  <div class="opcao" onclick="verificarRima('Abacate', this)">
+    <img src="assets/abacate" alt="Abacate">
+    <span>Abacate</span>
+  </div>
+  </div>
+  <div id="feedback10" class="feedback"></div>
+  <button onclick="proximaTela()">Ir para Fase 3</button>
+</div>
+
+
+   
+  <!-- Fase 3: Contagem de Sílabas -->
+    <!-- Pergunta 1 -->
+<div class="tela fundo-fase3">
+  <h1></h1>
+  <p>Quantas sílabas tem a palavra Banana?</p>
+  <div class="container-opcoes">
+  <div class="opcao" onclick="verificarSilaba('banana', 1, this)">
+    <img src="assets/1" alt="1">
+    <span>1</span>
+  </div>
+  <div class="opcao" onclick="verificarSilaba('banana', 3, this)">
+    <img src="assets/3" alt="3">
+    <span>3</span>
+  </div>
+  <div class="opcao" onclick="verificarSilaba('banana', 5, this)">
+    <img src="assets/5" alt="5">
+    <span>5</span>
+  </div>
+  </div>
+  <div id="feedback11" class="feedback"></div>
+  <button onclick="proximaTela()">Próxima</button>
+</div>
+
+
+    <!-- Pergunta 2 -->
+<div class="tela fundo-fase3">
+  <p>Quantas sílabas tem a palavra Carro?</p>
+  <div class="container-opcoes">
+  <div class="opcao" onclick="verificarSilaba('carro', 1, this)">
+    <img src="assets/1" alt="1">
+    <span>1</span>
+  </div>
+  <div class="opcao" onclick="verificarSilaba('carro', 2, this)">
+    <img src="assets/2" alt="2">
+    <span>2</span>
+  </div>
+  <div class="opcao" onclick="verificarSilaba('carro', 3, this)">
+    <img src="assets/3" alt="3">
+    <span>3</span>
+  </div>
+  </div>
+  <div id="feedback12" class="feedback"></div>
+  <button onclick="proximaTela()">Próxima</button>
+</div>
+
+
+    <!-- Pergunta 3 -->
+<div class="tela fundo-fase3">
+  <p>Quantas sílabas tem a palavra Carta?</p>
+    <div class="container-opcoes">
+  <div class="opcao" onclick="verificarSilaba('carta', 2, this)">
+    <img src="assets/2" alt="2">
+    <span>2</span>
+  </div>
+  <div class="opcao" onclick="verificarSilaba('carta', 3, this)">
+    <img src="assets/3" alt="3">
+    <span>3</span>
+  </div>
+  <div class="opcao" onclick="verificarSilaba('carta', 4, this)">
+    <img src="assets/4" alt="4">
+    <span>4</span>
+  </div>
+  </div>
+  <div id="feedback13" class="feedback"></div>
+  <button onclick="proximaTela()">Próxima</button>
+</div>
+
+    <!-- Pergunta 4 -->
+<div class="tela fundo-fase3"> 
+  <p>Quantas sílabas tem a palavra Caixa?</p>
+  <div class="container-opcoes">
+  <div class="opcao" onclick="verificarSilaba('caixa', 2, this)">
+    <img src="assets/2" alt="2">
+    <span>2</span>
+  </div>
+  <div class="opcao" onclick="verificarSilaba('caixa', 3, this)">
+    <img src="assets/3" alt="3">
+    <span>3</span>
+  </div>
+  <div class="opcao" onclick="verificarSilaba('caixa', 4, this)">
+    <img src="assets/4" alt="4">
+    <span>4</span>
+  </div>
+</div>
+
+  <div id="feedback14" class="feedback"></div>
+  <button onclick="proximaTela()">Finalizar</button>
+</div>
+
+ <!-- ← fecha apenas essa tela -->
+
+<!-- Tela final -->
+<div class="tela fundo-final" id="tela5">
+  <h1></h1>
+  <p></p>
+  <p></p>
+ <button id="btnReiniciar">Jogar Novamente</button>
+</div>
+
+<!-- Sons do jogo -->
+<audio id="somClique" src="assets/som-clique.mp3"></audio>
+<audio id="somAlternativa" src="assets/som-alternativa.mp3"></audio>
+<audio id="somAcerto" src="assets/som-acerto.mp3"></audio>
+<audio id="somErro" src="assets/som-erro.mp3"></audio>
+<audio id="somToggle" src="assets/som-toggle.mp3"></audio>
+
+<script>
+    let telaAtual = 0;
+
+    
+    let narracaoAtivada = true;
+
+  const btnNarracao = document.getElementById('btn-narracao');
+  btnNarracao.addEventListener('click', () => {
+    narracaoAtivada = !narracaoAtivada;
+    btnNarracao.textContent = narracaoAtivada ? '🔊 Narração: Ativada' : '🔇 Narração: Desativada';
+  });
+
+  function narrar(texto) {
+    if (!narracaoAtivada) return;
+
+    const utterance = new SpeechSynthesisUtterance(texto);
+    utterance.lang = 'pt-BR';
+
+    const vozesDisponiveis = speechSynthesis.getVoices();
+    const vozPreferida = vozesDisponiveis.find(v =>
+      v.lang === 'pt-BR' &&
+      (v.name.toLowerCase().includes('br') ||
+       v.name.toLowerCase().includes('female') ||
+       v.name.toLowerCase().includes('mulher'))
+    );
+
+    if (vozPreferida) {
+      utterance.voice = vozPreferida;
+    }
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utterance);
+  }
+
+    function proximaTela() {
+      const telas = document.querySelectorAll('.tela');
+      if (telaAtual < telas.length - 1) {
+        telas[telaAtual].classList.remove('ativa');
+        telaAtual++;
+        telas[telaAtual].classList.add('ativa');
+
+        const novaPergunta = telas[telaAtual].querySelector('p');
+        if (novaPergunta) {
+          narrar(novaPergunta.innerText);
+        }
+      }
+      btnProxima.addEventListener('click', () => {
+  tocarSom('somClique');
+});
+
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+  // ... outros códigos que você já tem
+
+  const btnReiniciar = document.getElementById('btnReiniciar');
+  if (btnReiniciar) {
+    btnReiniciar.addEventListener('click', () => {
+      document.body.classList.add('fade-out'); // aplica a animação
+      setTimeout(() => {
+        location.reload(); // recarrega após o fade
+      }, 800); // tempo igual ao transition do CSS
+    });
+  }
+});
+
+
+
+    function verificarInicial(palavra, elemento) {
+      const vogaisIniciais = {
+        'Amarelo': 'A',
+        'Elefante': 'E',
+        'Igreja': 'I',
+        'Óculos': 'O',
+        'Uva': 'U'
+      };
+      const letra = palavra[0].toUpperCase();
+      const correta = vogaisIniciais[palavra];
+
+      const tela = elemento.closest('.tela');
+      const feedback = tela.querySelector('.feedback');
+
+      if (correta && letra === correta) {
+        const texto = ` Muito bem! "${palavra}" começa com a vogal ${correta}!`;
+        feedback.innerText = texto;
+        feedback.style.color = "green";
+        narrar(texto);
+      } else {
+        const texto = ` Tente outra vez!`;
+        feedback.innerText = texto;
+        feedback.style.color = "red";
+        narrar(texto);
+      }
+      feedback.classList.remove('mostrar'); // reset para permitir repetir a animação
+void feedback.offsetWidth; // força reflow (gambiarra necessária)
+feedback.classList.add('mostrar');
+
+    }
+
+    function verificarRima(palavra, elemento) {
+      const rimasValidas = ['Pão', 'Chão', 'Mato', 'Mão'];
+      const tela = elemento.closest('.tela');
+      const feedback = tela.querySelector('.feedback');
+
+      if (rimasValidas.includes(palavra)) {
+        const texto = ` Muito bem! "${palavra}" rima corretamente!`;
+        feedback.innerText = texto;
+        feedback.style.color = "green";
+        narrar(texto);
+      } else {
+        const texto = ` Tente outra vez! "${palavra}" não rima.`;
+        feedback.innerText = texto;
+        feedback.style.color = "red";
+        narrar(texto);
+      }
+      feedback.classList.remove('mostrar'); // reset para permitir repetir a animação
+void feedback.offsetWidth; // força reflow (gambiarra necessária)
+feedback.classList.add('mostrar');
+
+    }
+
+    function verificarRimaErrada(palavra, elemento) {
+      const tela = elemento.closest('.tela');
+      const feedback = tela.querySelector('.feedback');
+
+      if (palavra === "Casa") {
+        const texto = ` Muito bem! "${palavra}" NÃO rima com "Gato"!`;
+        feedback.innerText = texto;
+        feedback.style.color = "green";
+        narrar(texto);
+      } else {
+        const texto = ` Tente outra vez! "${palavra}" rima com "Gato".`;
+        feedback.innerText = texto;
+        feedback.style.color = "red";
+        narrar(texto);
+      }
+      feedback.classList.remove('mostrar'); // reset para permitir repetir a animação
+void feedback.offsetWidth; // força reflow (gambiarra necessária)
+feedback.classList.add('mostrar');
+
+    }
+
+    function contarSilabas(palavra) {
+  palavra = palavra.toLowerCase();
+
+  // Remove o 'e' final mudo, se existir (ex: "leite")
+  if (palavra.endsWith('e')) {
+    palavra = palavra.slice(0, -1);
+  }
+
+  // RegEx para pegar grupos de vogais (vogal + ditongos) seguidos de consoantes opcionais
+  const silabas = palavra.match(/[aeiouáéíóúàèìòùâêîôûãõäëïöü]+(?:[^aeiouáéíóúàèìòùâêîôûãõäëïöü]*)/g);
+
+  return silabas ? silabas.length : 0;
+}
+
+
+    function verificarSilaba(palavra, resposta, elemento) {
+      const tela = elemento.closest('.tela');
+      const feedback = tela.querySelector('.feedback');
+
+      const qtdSilabas = contarSilabas(palavra);
+
+      if (resposta === qtdSilabas) {
+        const texto = ` Muito bem! A palavra "${palavra}" tem ${qtdSilabas} sílabas!`;
+        feedback.innerText = texto;
+        feedback.style.color = "green";
+        narrar(texto);
+      } else {
+        const texto = ` Tente outra vez! A palavra "${palavra}" não tem ${resposta} sílabas.`;
+        feedback.innerText = texto;
+        feedback.style.color = "red";
+        narrar(texto);
+      }
+      feedback.classList.remove('mostrar'); // reset para permitir repetir a animação
+void feedback.offsetWidth; // força reflow (gambiarra necessária)
+feedback.classList.add('mostrar');
+
+botao.addEventListener('click', () => {
+  tocarSom('somAlternativa');
+});
+if (resposta === qtdSilabas) {
+  tocarSom('somAcerto');
+  // ... feedback verde
+} else {
+  tocarSom('somErro');
+  // ... feedback vermelho
+}
+
+}
+
+    // Remove acentos/diacríticos
+  function semAcento(str) {
+    return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function verificarInicial(palavra, elemento) {
+    const vogaisIniciais = {
+      'Amarelo': 'A',
+      'Elefante': 'E',
+      'Igreja': 'I',
+      'Óculos': 'O',
+      'Uva': 'U'
+    };
+
+    // Agora a primeira letra é comparada sem acento
+    const letra = semAcento(palavra).charAt(0).toUpperCase();
+    const correta = vogaisIniciais[palavra];
+
+    const tela = elemento.closest('.tela');
+    const feedback = tela.querySelector('.feedback');
+
+    if (correta && letra === correta) {
+      const texto = `Muito bem! "${palavra}" começa com a vogal ${correta}!`;
+      feedback.innerText = texto;
+      feedback.style.color = "green";
+      narrar(texto);
+    } else {
+      const texto = `Tente outra vez!`;
+      feedback.innerText = texto;
+      feedback.style.color = "red";
+      narrar(texto);
+    }
+    feedback.classList.remove('mostrar'); // reset para permitir repetir a animação
+void feedback.offsetWidth; // força reflow (gambiarra necessária)
+feedback.classList.add('mostrar');
+  }
+  const trilha = document.getElementById('trilha-sonora');
+trilha.volume = 0.3; // volume entre 0.0 e 1.0
+
+// Tocar automaticamente (alguns navegadores só aceitam após interação do usuário)
+function tocarTrilha() {
+  trilha.play().catch(() => {
+    // pode precisar de interação do usuário para começar a tocar
+    console.log('Esperando interação para tocar música...');
+  });
+}
+
+// Chame tocarTrilha() na primeira interação do usuário, exemplo no botão iniciar
+document.body.addEventListener('click', function iniciarSom() {
+  tocarTrilha();
+  document.body.removeEventListener('click', iniciarSom);
+});
+
+const btnTrilha = document.getElementById('btn-trilha');
+btnTrilha.addEventListener('click', () => {
+  if (trilha.paused) {
+    trilha.play();
+    btnTrilha.textContent = '🎵 Música: Ativada';
+  } else {
+    trilha.pause();
+    btnTrilha.textContent = '🎵 Música: Desativada';
+  }
+});
+
+function tocarSom(idSom) {
+  const som = document.getElementById(idSom);
+  if (som) {
+    som.currentTime = 0;
+    som.play().catch(() => {});
+  }
+}
+
+  </script>
+</body>
+</html>
